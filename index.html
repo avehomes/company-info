@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avenue Homes | Company Information</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --forest: #044236;
+    --forest-deep: #03332a;
+    --copper: #9b6b43;
+    --copper-light: #b8835a;
+    --cream-lightest: #faf8f5;
+    --cream-light: #f2efe9;
+    --cream-mid: #e8e4dc;
+    --charcoal: #1a1a18;
+    --charcoal-soft: #4a4a46;
+  }
+
+  body {
+    font-family: 'Lato', Arial, sans-serif;
+    font-weight: 300;
+    background: var(--cream-lightest);
+    color: var(--charcoal);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page { width: 100%; background: var(--cream-lightest); }
+
+  /* ---- LANGUAGE TOGGLE ---- */
+  [data-lang] { display: none; }
+  html[lang="en"] [data-lang="en"] { display: inline; }
+  html[lang="es"] [data-lang="es"] { display: inline; }
+
+  .lang-toggle {
+    position: absolute;
+    top: 24px;
+    right: 32px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    z-index: 10;
+  }
+
+  .lang-btn {
+    background: transparent;
+    border: none;
+    color: var(--cream-mid);
+    font-family: 'Lato', Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    padding: 6px 4px;
+    transition: color 0.3s ease, border-color 0.3s ease;
+    border-bottom: 1px solid transparent;
+  }
+
+  .lang-btn:hover { color: var(--copper-light); }
+  .lang-btn.active {
+    color: var(--copper-light);
+    border-bottom-color: var(--copper-light);
+  }
+
+  .lang-divider { color: var(--copper); opacity: 0.6; }
+
+  /* ---- HEADER ---- */
+  .header {
+    background: var(--forest);
+    padding: 44px 60px;
+    text-align: center;
+    color: var(--cream-lightest);
+    position: relative;
+  }
+
+  .header-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--copper-light);
+    margin-bottom: 18px;
+  }
+
+  .header-brand {
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cream-lightest);
+  }
+
+  .header-brand strong { font-weight: 700; }
+
+  .header-divider {
+    width: 48px;
+    height: 1px;
+    background: var(--copper);
+    margin: 22px auto 18px;
+  }
+
+  .header-tagline {
+    font-size: 13px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream-mid);
+    letter-spacing: 0.04em;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    padding: 80px 60px 20px;
+    text-align: center;
+    background: var(--cream-lightest);
+  }
+
+  .hero-ornament {
+    color: var(--copper);
+    font-size: 14px;
+    letter-spacing: 0.6em;
+    margin-bottom: 24px;
+    opacity: 0.8;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 24px;
+  }
+
+  .hero-title {
+    font-size: 44px;
+    font-weight: 300;
+    color: var(--forest);
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    margin-bottom: 24px;
+  }
+
+  .hero-title strong { font-weight: 700; }
+  .hero-title em {
+    font-style: italic;
+    color: var(--copper);
+    font-weight: 300;
+  }
+
+  .hero-subtitle {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--charcoal-soft);
+    max-width: 580px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* ---- INFO GRID ---- */
+  .info-section { padding: 40px 60px 60px; }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .info-card {
+    background: #ffffff;
+    border: 1px solid var(--cream-mid);
+    padding: 32px 28px;
+    cursor: pointer;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+    position: relative;
+    user-select: none;
+  }
+
+  .info-card:hover {
+    border-color: var(--copper);
+    box-shadow: 0 6px 18px rgba(4, 66, 54, 0.06);
+  }
+
+  .info-card:active { transform: scale(0.99); }
+
+  .info-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 14px;
+  }
+
+  .info-value {
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--forest);
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+    margin-bottom: 16px;
+    word-break: break-word;
+  }
+
+  .info-value strong { font-weight: 700; }
+
+  .copy-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--charcoal-soft);
+    transition: color 0.3s ease;
+  }
+
+  .copy-badge::before {
+    content: '⎘';
+    font-size: 14px;
+    letter-spacing: 0;
+    opacity: 0.6;
+  }
+
+  .info-card:hover .copy-badge,
+  .block-card:hover .copy-badge { color: var(--copper); }
+
+  .info-card.copied .copy-badge,
+  .block-card.copied .copy-badge { color: var(--forest); }
+
+  .info-card.copied .copy-badge::before,
+  .block-card.copied .copy-badge::before {
+    content: '✓';
+    color: var(--forest);
+    opacity: 1;
+  }
+
+  /* ---- FORMATTED BLOCKS ---- */
+  .blocks-section {
+    background: var(--cream-light);
+    padding: 72px 60px;
+    border-top: 1px solid var(--cream-mid);
+    border-bottom: 1px solid var(--cream-mid);
+  }
+
+  .blocks-header { text-align: center; margin-bottom: 48px; }
+
+  .blocks-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 16px;
+  }
+
+  .blocks-title {
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--forest);
+    line-height: 1.3;
+  }
+
+  .blocks-title strong { font-weight: 700; }
+  .blocks-title em {
+    font-style: italic;
+    color: var(--copper);
+    font-weight: 300;
+  }
+
+  .blocks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .block-card {
+    background: #ffffff;
+    border: 1px solid var(--cream-mid);
+    padding: 36px 32px;
+    cursor: pointer;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .block-card:hover {
+    border-color: var(--copper);
+    box-shadow: 0 6px 18px rgba(4, 66, 54, 0.06);
+  }
+
+  .block-card:active { transform: scale(0.995); }
+
+  .block-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .block-title-wrap { flex: 1; }
+
+  .block-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 6px;
+  }
+
+  .block-description {
+    font-size: 12px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--charcoal-soft);
+  }
+
+  .block-content {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--forest);
+    line-height: 1.7;
+    white-space: pre-line;
+    padding: 20px 22px;
+    background: var(--cream-lightest);
+    border-left: 2px solid var(--copper);
+    letter-spacing: 0.01em;
+  }
+
+  .block-content [data-lang] { display: none; }
+  html[lang="en"] .block-content [data-lang="en"] { display: block; }
+  html[lang="es"] .block-content [data-lang="es"] { display: block; }
+
+  /* ---- TRANSACTION DOCUMENTS ---- */
+  .docs-section {
+    padding: 72px 60px;
+    background: var(--cream-lightest);
+  }
+
+  .docs-header { text-align: center; margin-bottom: 48px; }
+
+  .docs-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 16px;
+  }
+
+  .docs-title {
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--forest);
+    line-height: 1.3;
+  }
+
+  .docs-title strong { font-weight: 700; }
+  .docs-title em {
+    font-style: italic;
+    color: var(--copper);
+    font-weight: 300;
+  }
+
+  .docs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 20px;
+    max-width: 1400px;
+    margin: 0 auto 32px;
+  }
+
+  .doc-card {
+    background: #ffffff;
+    border: 1px solid var(--cream-mid);
+    border-top: 3px solid var(--copper);
+    padding: 36px 32px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+  }
+
+  .doc-card:hover {
+    border-color: var(--copper);
+    box-shadow: 0 8px 24px rgba(4, 66, 54, 0.08);
+  }
+
+  .doc-card:active { transform: scale(0.995); }
+
+  .doc-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--copper);
+  }
+
+  .doc-title {
+    font-size: 24px;
+    font-weight: 300;
+    color: var(--forest);
+    letter-spacing: 0.01em;
+    line-height: 1.3;
+  }
+
+  .doc-title strong { font-weight: 700; }
+
+  .doc-description {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--charcoal-soft);
+    line-height: 1.6;
+    flex-grow: 1;
+  }
+
+  .doc-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--forest);
+    padding-top: 12px;
+    border-top: 1px solid var(--cream-mid);
+    margin-top: 8px;
+    transition: color 0.3s ease, gap 0.3s ease;
+  }
+
+  .doc-action::after {
+    content: '↓';
+    font-size: 14px;
+    letter-spacing: 0;
+    transition: transform 0.3s ease;
+  }
+
+  .doc-card:hover .doc-action {
+    color: var(--copper);
+    gap: 12px;
+  }
+
+  .doc-card:hover .doc-action::after { transform: translateY(2px); }
+
+  /* ---- SECURITY NOTE ---- */
+  .security-note {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 28px;
+    background: #ffffff;
+    border-left: 3px solid var(--copper);
+    font-size: 12px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--charcoal-soft);
+    letter-spacing: 0.01em;
+  }
+
+  .security-note strong {
+    font-weight: 700;
+    color: var(--forest);
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  /* ---- NOTE / TIPS ---- */
+  .tip {
+    padding: 48px 60px;
+    text-align: center;
+    background: var(--cream-lightest);
+  }
+
+  .tip-inner { max-width: 600px; margin: 0 auto; }
+
+  .tip-ornament {
+    color: var(--copper);
+    font-size: 12px;
+    letter-spacing: 0.6em;
+    margin-bottom: 18px;
+    opacity: 0.8;
+  }
+
+  .tip-text {
+    font-size: 14px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--charcoal-soft);
+    line-height: 1.7;
+  }
+
+  .tip-text strong {
+    font-weight: 700;
+    font-style: normal;
+    color: var(--forest);
+  }
+
+  /* ---- FOOTER ---- */
+  .footer {
+    background: var(--forest-deep);
+    padding: 40px 60px;
+    text-align: center;
+    color: var(--cream-mid);
+  }
+
+  .footer-brand {
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cream-lightest);
+    margin-bottom: 10px;
+  }
+
+  .footer-brand strong { font-weight: 700; }
+
+  .footer-meta {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: var(--copper-light);
+    text-transform: uppercase;
+  }
+
+  /* ---- TOAST ---- */
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--forest);
+    color: var(--cream-lightest);
+    padding: 14px 28px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border: 1px solid var(--copper);
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+    z-index: 100;
+    box-shadow: 0 10px 30px rgba(4, 66, 54, 0.25);
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (min-width: 1400px) {
+    .header, .hero, .info-section, .blocks-section, .docs-section, .tip, .footer {
+      padding-left: 100px;
+      padding-right: 100px;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .header, .hero, .info-section, .blocks-section, .docs-section, .tip, .footer {
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+    .hero { padding-top: 56px; }
+    .hero-title { font-size: 32px; }
+    .info-grid { grid-template-columns: 1fr; }
+    .blocks-grid { grid-template-columns: 1fr; }
+    .docs-grid { grid-template-columns: 1fr; }
+    .info-value { font-size: 18px; }
+    .lang-toggle { top: 16px; right: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+
+    <div class="lang-toggle">
+      <button class="lang-btn active" data-switch="en">EN</button>
+      <span class="lang-divider">|</span>
+      <button class="lang-btn" data-switch="es">ES</button>
+    </div>
+
+    <div class="header-eyebrow">
+      <span data-lang="en">Avenue Homes &middot; Agent Resources</span>
+      <span data-lang="es">Avenue Homes &middot; Recursos para Agentes</span>
+    </div>
+    <div class="header-brand">Avenue <strong>Homes</strong></div>
+    <div class="header-divider"></div>
+    <div class="header-tagline">
+      <span data-lang="en">A boutique approach to luxury real estate</span>
+      <span data-lang="es">Un enfoque boutique a los bienes ra&iacute;ces de lujo</span>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-ornament">&#9670; &nbsp; &#9670; &nbsp; &#9670;</div>
+    <div class="hero-eyebrow">
+      <span data-lang="en">Company Information</span>
+      <span data-lang="es">Informaci&oacute;n de la Empresa</span>
+    </div>
+    <h1 class="hero-title">
+      <span data-lang="en">Everything you need,<br><em>in one place.</em></span>
+      <span data-lang="es">Todo lo que necesitas,<br><em>en un solo lugar.</em></span>
+    </h1>
+    <p class="hero-subtitle">
+      <span data-lang="en">Our full office details for transactions, MLS entries, and paperwork. Tap any field to copy it &mdash; no more hunting through emails or old contracts.</span>
+      <span data-lang="es">Los datos completos de nuestra oficina para transacciones, entradas en el MLS y documentaci&oacute;n. Toca cualquier campo para copiarlo &mdash; sin buscar en correos antiguos ni contratos viejos.</span>
+    </p>
+  </div>
+
+  <!-- INFO GRID -->
+  <div class="info-section">
+    <div class="info-grid">
+
+      <div class="info-card" data-copy="Avenue Homes LLC">
+        <div class="info-label">
+          <span data-lang="en">Office Name</span>
+          <span data-lang="es">Nombre de la Oficina</span>
+        </div>
+        <div class="info-value"><strong>Avenue Homes LLC</strong></div>
+        <div class="copy-badge">
+          <span data-lang="en">Click to copy</span>
+          <span data-lang="es">Clic para copiar</span>
+        </div>
+      </div>
+
+      <div class="info-card" data-copy="Mariam Serra">
+        <div class="info-label">
+          <span data-lang="en">Broker</span>
+          <span data-lang="es">Broker</span>
+        </div>
+        <div class="info-value"><strong>Mariam Serra</strong></div>
+        <div class="copy-badge">
+          <span data-lang="en">Click to copy</span>
+          <span data-lang="es">Clic para copiar</span>
+        </div>
+      </div>
+
+      <div class="info-card" data-copy="4809 Ehrlich Rd, Suite 102, Tampa, FL 33624">
+        <div class="info-label">
+          <span data-lang="en">Street Address</span>
+          <span data-lang="es">Direcci&oacute;n</span>
+        </div>
+        <div class="info-value">4809 Ehrlich Rd, Suite 102<br>Tampa, FL 33624</div>
+        <div class="copy-badge">
+          <span data-lang="en">Click to copy</span>
+          <span data-lang="es">Clic para copiar</span>
+        </div>
+      </div>
+
+      <div class="info-card" data-copy="CQ1058970">
+        <div class="info-label">
+          <span data-lang="en">Office License #</span>
+          <span data-lang="es">N&uacute;mero de Licencia</span>
+        </div>
+        <div class="info-value"><strong>CQ1058970</strong></div>
+        <div class="copy-badge">
+          <span data-lang="en">Click to copy</span>
+          <span data-lang="es">Clic para copiar</span>
+        </div>
+      </div>
+
+      <div class="info-card" data-copy="261560737">
+        <div class="info-label">
+          <span data-lang="en">Office MLS ID</span>
+          <span data-lang="es">ID de MLS de Oficina</span>
+        </div>
+        <div class="info-value"><strong>261560737</strong></div>
+        <div class="copy-badge">
+          <span data-lang="en">Click to copy</span>
+          <span data-lang="es">Clic para copiar</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FORMATTED BLOCKS -->
+  <div class="blocks-section">
+    <div class="blocks-header">
+      <div class="blocks-eyebrow">
+        <span data-lang="en">Pre-Formatted Blocks</span>
+        <span data-lang="es">Bloques Pre-Formateados</span>
+      </div>
+      <h2 class="blocks-title">
+        <span data-lang="en">For <strong>forms</strong> &amp; <em>paperwork</em></span>
+        <span data-lang="es">Para <strong>formularios</strong> y <em>documentos</em></span>
+      </h2>
+    </div>
+
+    <div class="blocks-grid">
+
+      <div class="block-card"
+           data-copy-en="Avenue Homes LLC
+4809 Ehrlich Rd, Suite 102
+Tampa, FL 33624"
+           data-copy-es="Avenue Homes LLC
+4809 Ehrlich Rd, Suite 102
+Tampa, FL 33624">
+        <div class="block-header">
+          <div class="block-title-wrap">
+            <div class="block-label">
+              <span data-lang="en">Address Block</span>
+              <span data-lang="es">Bloque de Direcci&oacute;n</span>
+            </div>
+            <div class="block-description">
+              <span data-lang="en">For mailing labels &amp; letterheads</span>
+              <span data-lang="es">Para etiquetas y membretes</span>
+            </div>
+          </div>
+          <div class="copy-badge">
+            <span data-lang="en">Copy</span>
+            <span data-lang="es">Copiar</span>
+          </div>
+        </div>
+        <div class="block-content">Avenue Homes LLC
+4809 Ehrlich Rd, Suite 102
+Tampa, FL 33624</div>
+      </div>
+
+      <div class="block-card"
+           data-copy-en="Office Name: Avenue Homes LLC
+Broker: Mariam Serra
+Address: 4809 Ehrlich Rd, Suite 102, Tampa, FL 33624
+Office License #: CQ1058970
+Office MLS ID: 261560737"
+           data-copy-es="Nombre de la Oficina: Avenue Homes LLC
+Broker: Mariam Serra
+Dirección: 4809 Ehrlich Rd, Suite 102, Tampa, FL 33624
+Número de Licencia: CQ1058970
+ID de MLS de Oficina: 261560737">
+        <div class="block-header">
+          <div class="block-title-wrap">
+            <div class="block-label">
+              <span data-lang="en">Full Company Disclosure</span>
+              <span data-lang="es">Divulgaci&oacute;n Completa</span>
+            </div>
+            <div class="block-description">
+              <span data-lang="en">For contracts &amp; MLS entries</span>
+              <span data-lang="es">Para contratos y entradas en el MLS</span>
+            </div>
+          </div>
+          <div class="copy-badge">
+            <span data-lang="en">Copy</span>
+            <span data-lang="es">Copiar</span>
+          </div>
+        </div>
+        <div class="block-content"><span data-lang="en">Office Name: Avenue Homes LLC
+Broker: Mariam Serra
+Address: 4809 Ehrlich Rd, Suite 102, Tampa, FL 33624
+Office License #: CQ1058970
+Office MLS ID: 261560737</span><span data-lang="es">Nombre de la Oficina: Avenue Homes LLC
+Broker: Mariam Serra
+Direcci&oacute;n: 4809 Ehrlich Rd, Suite 102, Tampa, FL 33624
+N&uacute;mero de Licencia: CQ1058970
+ID de MLS de Oficina: 261560737</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TRANSACTION DOCUMENTS -->
+  <div class="docs-section">
+    <div class="docs-header">
+      <div class="docs-eyebrow">
+        <span data-lang="en">Transaction Documents</span>
+        <span data-lang="es">Documentos de Transacci&oacute;n</span>
+      </div>
+      <h2 class="docs-title">
+        <span data-lang="en">Download <em>ready-to-send</em> files</span>
+        <span data-lang="es">Descarga archivos <em>listos para enviar</em></span>
+      </h2>
+    </div>
+
+    <div class="docs-grid">
+
+      <a href="https://workdrive.zohoexternal.com/external/ab1bc090dbe9110a519c409d7a490023ab523fa8d123a65396c6dcbc203af32c"
+         target="_blank" rel="noopener" class="doc-card">
+        <div class="doc-label">
+          <span data-lang="en">Tax Form</span>
+          <span data-lang="es">Formulario Fiscal</span>
+        </div>
+        <div class="doc-title"><strong>Company W-9</strong></div>
+        <div class="doc-description">
+          <span data-lang="en">For vendors, co-ops, and referral partners who need our tax ID on file.</span>
+          <span data-lang="es">Para proveedores, cooperativas y socios de referencia que necesitan nuestro n&uacute;mero fiscal.</span>
+        </div>
+        <div class="doc-action">
+          <span data-lang="en">Download</span>
+          <span data-lang="es">Descargar</span>
+        </div>
+      </a>
+
+      <a href="https://workdrive.zohoexternal.com/external/dc26415ad9c4aa7748aeda263a64f6db94bfd72f62ce66e7022a897834cf151c"
+         target="_blank" rel="noopener" class="doc-card">
+        <div class="doc-label">
+          <span data-lang="en">Escrow &amp; Closing</span>
+          <span data-lang="es">Dep&oacute;sito y Cierre</span>
+        </div>
+        <div class="doc-title">
+          <span data-lang="en"><strong>Wiring Instructions</strong></span>
+          <span data-lang="es"><strong>Instrucciones de Transferencia</strong></span>
+        </div>
+        <div class="doc-description">
+          <span data-lang="en">Official wire details for trust account deposits and escrow transfers.</span>
+          <span data-lang="es">Detalles oficiales de transferencia para dep&oacute;sitos de cuenta fiduciaria y transferencias de custodia.</span>
+        </div>
+        <div class="doc-action">
+          <span data-lang="en">Download</span>
+          <span data-lang="es">Descargar</span>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="security-note">
+      <span data-lang="en"><strong>Security Reminder</strong>Always verify wiring instructions by phone with a known contact at Avenue Homes before initiating any transfer. Wire fraud is one of the most common attacks on real estate transactions &mdash; never rely on instructions received via email alone, even from a familiar sender.</span>
+      <span data-lang="es"><strong>Recordatorio de Seguridad</strong>Siempre verifica las instrucciones de transferencia por tel&eacute;fono con un contacto conocido de Avenue Homes antes de iniciar cualquier transferencia. El fraude por transferencia bancaria es uno de los ataques m&aacute;s comunes en las transacciones inmobiliarias &mdash; nunca conf&iacute;es solo en instrucciones recibidas por correo electr&oacute;nico, incluso de un remitente conocido.</span>
+    </div>
+  </div>
+
+  <!-- TIP -->
+  <div class="tip">
+    <div class="tip-inner">
+      <div class="tip-ornament">&#9670; &nbsp; &#9670; &nbsp; &#9670;</div>
+      <p class="tip-text">
+        <span data-lang="en"><strong>Bookmark this page</strong> so it's one click away whenever you're opening a new transaction, uploading to the MLS, or filling out a disclosure.</span>
+        <span data-lang="es"><strong>Guarda esta p&aacute;gina</strong> para que est&eacute; a un clic de distancia cuando abras una nueva transacci&oacute;n, subas al MLS o completes una divulgaci&oacute;n.</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-brand">Avenue <strong>Homes</strong></div>
+    <div class="footer-meta">Tampa &middot; Cape Coral &middot; Miami</div>
+  </div>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  const toast = document.getElementById('toast');
+  let toastTimer;
+
+  const translations = {
+    en: {
+      toast: 'Copied to clipboard',
+      toastFail: 'Copy failed — please try again',
+      copied: 'Copied',
+      title: 'Avenue Homes | Company Information'
+    },
+    es: {
+      toast: 'Copiado al portapapeles',
+      toastFail: 'Error al copiar — intenta de nuevo',
+      copied: 'Copiado',
+      title: 'Avenue Homes | Información de la Empresa'
+    }
+  };
+
+  function getLang() {
+    return document.documentElement.getAttribute('lang') || 'en';
+  }
+
+  function t(key) {
+    return translations[getLang()][key];
+  }
+
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+  }
+
+  async function copyToClipboard(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (err) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        return true;
+      } catch (e) {
+        document.body.removeChild(textarea);
+        return false;
+      }
+    }
+  }
+
+  // Get the text to copy based on current language (falls back to data-copy)
+  function getCopyText(card) {
+    const lang = getLang();
+    return card.getAttribute('data-copy-' + lang)
+        || card.getAttribute('data-copy')
+        || '';
+  }
+
+  // Handle click-to-copy on both info-cards and block-cards
+  document.querySelectorAll('.info-card, .block-card').forEach(card => {
+    card.addEventListener('click', async () => {
+      const text = getCopyText(card);
+      if (!text) return;
+      const success = await copyToClipboard(text);
+      if (success) {
+        const badge = card.querySelector('.copy-badge');
+        const originalHTML = badge.innerHTML;
+        card.classList.add('copied');
+        badge.innerHTML = '<span>' + t('copied') + '</span>';
+        showToast(t('toast'));
+        setTimeout(() => {
+          card.classList.remove('copied');
+          badge.innerHTML = originalHTML;
+        }, 1800);
+      } else {
+        showToast(t('toastFail'));
+      }
+    });
+  });
+
+  // Language toggle
+  function setLanguage(lang) {
+    document.documentElement.setAttribute('lang', lang);
+    document.querySelectorAll('.lang-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-switch') === lang);
+    });
+    document.title = translations[lang].title;
+  }
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      setLanguage(btn.getAttribute('data-switch'));
+    });
+  });
+</script>
+
+</body>
+</html>
